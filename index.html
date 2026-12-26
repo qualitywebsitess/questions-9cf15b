@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A few questions</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Times New Roman", Times, serif; font-size: 18px; line-height: 1.45; color: #111; background: #fff; }
+  main { max-width: 640px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 27px; margin: 0 0 6px; }
+  h2 { font-size: 21px; margin: 30px 0 10px; padding-bottom: 4px; border-bottom: 1px solid #111; }
+  h3 { font-size: 18px; margin: 18px 0 6px; }
+  p { margin: 0 0 10px; }
+  .q { margin: 0 0 18px; }
+  label.t { display: block; font-weight: bold; margin-bottom: 5px; }
+  input[type=text], textarea { width: 100%; font: inherit; padding: 10px; border: 1px solid #666; border-radius: 4px; }
+  textarea { min-height: 76px; resize: vertical; }
+  fieldset { border: 0; border-bottom: 1px solid #ddd; margin: 0; padding: 10px 0; }
+  legend { float: left; width: 100%; padding: 0; margin-bottom: 6px; }
+  fieldset div { clear: both; display: flex; gap: 10px; }
+  fieldset label { flex: 1; border: 1px solid #666; border-radius: 4px; padding: 8px; text-align: center; cursor: pointer; }
+  fieldset label:has(input:checked) { background: #111; color: #fff; }
+  button { display: block; width: 100%; font: inherit; font-weight: bold; padding: 15px; margin-top: 12px; border-radius: 6px; border: 2px solid #146c43; cursor: pointer; }
+  #send { background: #146c43; color: #fff; }
+  #copy { background: #fff; color: #146c43; }
+  #note { margin-top: 10px; font-weight: bold; }
+</style>
+</head>
+<body>
+<main>
+  <h1>A few questions for you</h1>
+  <p>We are preparing your CV and application letters. Please answer truthfully, because an interviewer can ask you about anything on your CV. If you do not know or it does not apply, leave it blank.</p>
+  <p>When you finish, press <b>Send on WhatsApp</b> at the bottom, then press send inside WhatsApp.</p>
+  <form id="f" autocomplete="off">
+    <h2>Your work duties</h2>
+    <p>For each one, choose "I did this" only if you really did it.</p>
+    <div id="duties"></div>
+    <div class="q"><label class="t" for="extra">Anything important you did that is not listed?</label><textarea id="extra" data-q="Other duties"></textarea></div>
+
+    <h2>Important details</h2>
+    <div id="facts"></div>
+
+    <h2>What your work achieved</h2>
+    <p>Only give numbers you are sure of.</p>
+    <div id="results"></div>
+
+    <button type="button" id="send">Send on WhatsApp</button>
+    <button type="button" id="copy">Copy my answers</button>
+    <p id="note" role="status"></p>
+  </form>
+</main>
+<script>
+var NUMBER = "260977466534";
+var DUTIES = [
+  ["Your current job (supervisor)", [
+    "Led a team of horticulturists and trainees",
+    "Organised the day-to-day horticultural work",
+    "Helped the manager to plan growing areas and manage the budget",
+    "Trained trainees, staff and visitors",
+    "Kept work records and shared information",
+    "Worked with other team leaders to serve customers"
+  ]],
+  ["Before that (team leader)", [
+    "Carried out horticultural practices in the greenhouse",
+    "Supervised assistant horticulturists",
+    "Labelled plants, recorded inventory and did budgeting tasks",
+    "Did tasks given by the Horticulture Manager"
+  ]],
+  ["Your 2019 work", [
+    "Cared for plants, fruit and cashew",
+    "Scheduled crops for planting and harvesting",
+    "Did propagation, irrigation and pest control",
+    "Mixed and tested fertilisers and monitored injectors",
+    "Managed the greenhouse environment and supervised seasonal workers"
+  ]]
+];
+var FACTS = [
+  ["y2019", "Was your 2019 work student attachment or a paid job?"],
+  ["now", "Are you still in your current job? What is your job title now?"],
+  ["drive", "Do you have a driver's licence or motorbike licence? Which class?"],
+  ["aiz", "Are you a member of the Agricultural Institute of Zambia? Do you have a practising certificate?"],
+  ["g12", "Do you have your Grade 12 certificate? Can you send a clear copy?"],
+  ["post", "Is the postal address on your old application letter still right? If not, what is it now?"],
+  ["ref", "Have your four referees agreed, and are their phone numbers still correct?"],
+  ["move", "Would you move for a job in Solwezi, Livingstone or Kabwe? Which ones?"],
+  ["values", "One job is at a Christian organisation. If you share Christian values and want to say so, write it in your own words."]
+];
+var RESULTS = [
+  ["team", "How many people are in your team?"],
+  ["trained", "How many people have you trained?"],
+  ["area", "How big is the greenhouse or growing area you look after?"],
+  ["crops", "Which crops and plants do you grow?"],
+  ["better", "What got better because of your work? For example fewer losses, better yield, or time or money saved."],
+  ["new", "Did you start anything new that your manager or team kept using?"]
+];
+
+function el(tag, attrs, text) {
+  var e = document.createElement(tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (text) e.textContent = text;
+  return e;
+}
+
+var box = document.getElementById("duties"), n = 0;
+DUTIES.forEach(function (group) {
+  box.appendChild(el("h3", {}, group[0]));
+  group[1].forEach(function (duty) {
+    n++;
+    var fs = el("fieldset", { "data-job": group[0], "data-duty": duty });
+    fs.appendChild(el("legend", {}, duty));
+    var row = el("div", {});
+    ["I did this", "I did not"].forEach(function (choice) {
+      var lab = el("label", {});
+      lab.appendChild(el("input", { type: "radio", name: "d" + n, value: choice }));
+      lab.appendChild(document.createTextNode(" " + choice));
+      row.appendChild(lab);
+    });
+    fs.appendChild(row);
+    box.appendChild(fs);
+  });
+});
+
+function questions(list, id) {
+  var wrap = document.getElementById(id);
+  list.forEach(function (item) {
+    var d = el("div", { "class": "q" });
+    d.appendChild(el("label", { "class": "t", "for": item[0] }, item[1]));
+    d.appendChild(el("textarea", { id: item[0], "data-q": item[1] }));
+    wrap.appendChild(d);
+  });
+}
+questions(FACTS, "facts");
+questions(RESULTS, "results");
+
+/* keep what she has typed if the page closes */
+var KEY = "my-answers";
+try {
+  var saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+  Object.keys(saved).forEach(function (k) {
+    var t = document.getElementById(k);
+    if (t) { t.value = saved[k]; return; }
+    var r = document.querySelector('input[name="' + k + '"][value="' + saved[k] + '"]');
+    if (r) r.checked = true;
+  });
+} catch (e) {}
+
+document.getElementById("f").addEventListener("input", function () {
+  var data = {};
+  document.querySelectorAll("textarea").forEach(function (t) { data[t.id] = t.value; });
+  document.querySelectorAll("input:checked").forEach(function (r) { data[r.name] = r.value; });
+  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+});
+
+function message() {
+  var out = ["MY ANSWERS", "", "DUTIES"], job = "";
+  document.querySelectorAll("fieldset").forEach(function (fs) {
+    if (fs.dataset.job !== job) { job = fs.dataset.job; out.push("", job); }
+    var r = fs.querySelector("input:checked");
+    out.push((r ? (r.value === "I did this" ? "YES" : "NO") : "(not answered)") + " - " + fs.dataset.duty);
+  });
+  out.push("", "ANSWERS");
+  document.querySelectorAll("textarea").forEach(function (t) {
+    out.push("", t.dataset.q, t.value.trim() || "(blank)");
+  });
+  return out.join("\n");
+}
+
+document.getElementById("send").addEventListener("click", function () {
+  location.href = "https://wa.me/" + NUMBER + "?text=" + encodeURIComponent(message());
+});
+
+document.getElementById("copy").addEventListener("click", function () {
+  var note = document.getElementById("note");
+  navigator.clipboard.writeText(message()).then(
+    function () { note.textContent = "Copied. You can paste your answers into any chat."; },
+    function () { note.textContent = "Copying did not work. Please use Send on WhatsApp."; });
+});
+</script>
+</body>
+</html>
